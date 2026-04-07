@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-18010}:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./georisk.db}
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      ACCESS_TOKEN_EXPIRE_HOURS: ${ACCESS_TOKEN_EXPIRE_HOURS:-12}
+    restart: unless-stopped
