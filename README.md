@@ -1,12 +1,10 @@
 # DAO Geopolitical Risk Scrambler
 
-DAO Geopolitical Risk Scrambler is a curated public-edition node from the Sampo AI OS ecosystem. It provides the geopolitical and supply-chain intelligence layer behind DAO Hub's map, event, and disruption surfaces: active events, country risk scoring, route disruption data, and hypothetical impact simulation.
+DAO Geopolitical Risk Scrambler is a geopolitical and supply-chain intelligence node from the Sampo AI OS ecosystem. It provides the analytical layer behind DAO Hub's map, event, and disruption surfaces: active events, country risk scoring, route disruption data, and hypothetical impact simulation.
 
 This repository should be read as a standalone node around DAO Hub, not as the hub itself. DAO Hub remains the orchestration center. This node demonstrates how geopolitical intelligence can be exposed as an operational subsystem within the broader ecosystem.
 
 See `PUBLIC_EDITION_SCOPE.md` for what is included here and what was intentionally left out.
-
-The original product blueprint for this node described a broader system shape than the surviving private snapshot now shows: event-driven ingestion, portfolio-risk relationships, richer frontend analytics, and more advanced intelligence services. This public edition is therefore positioned deliberately as a strong backend-focused slice of that broader concept, centered on the parts that remain technically coherent and portfolio-safe.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-service-009688)
@@ -52,40 +50,20 @@ The public edition exposes five core capability groups:
 
 ## Data Source Mode
 
-The default public edition runs in `seeded_demo` mode.
+The default public edition runs in `seeded_demo` mode so the repository can be evaluated locally without external feed dependencies.
 
 - `demo_seeded_data.py` contains the portfolio-safe demonstration dataset
-- `event_scrapers.py` is the future interface point for live collection or ingestion adapters
-- `/health` exposes the current `data_mode`, so the runtime clearly signals whether it is serving demo data or a future live mode
-
-That means the demo dataset no longer needs to live inline in `main.py`, and the path to a future live-data upgrade is structurally clearer.
+- `event_scrapers.py` is the interface point for future live collection or ingestion adapters
+- `/health` exposes the current `data_mode`
 
 ## Architecture Overview
 
-The public edition keeps the original backend-focused structure while removing broken private fragments and hard-coded deployment assumptions.
+The repository uses a backend-focused structure for fast evaluation and clear extension points.
 
 - `main.py` exposes the API surface and startup seeding
 - `database.py` manages the SQLAlchemy engine and sessions
 - `core/models.py` defines ORM models
 - `tests/test_api.py` validates the public API surface against the local runtime
-
-## Blueprint Alignment
-
-The broader blueprint direction behind this node included ideas beyond the current curated code surface:
-
-- event-driven geopolitical ingestion and stream processing
-- richer portfolio and risk-association layers
-- more advanced analytics and frontend dashboard views
-- expanded intelligence services beyond the currently preserved backend endpoints
-
-For the public portfolio release, this repository focuses on the strongest surviving and reviewable slice:
-
-- geopolitical event tracking
-- country risk scoring
-- news and route-disruption visibility
-- scenario simulation
-
-That keeps the repository technically credible without overstating private or partially preserved blueprint material as if it were fully implemented here.
 
 ## Quick Start
 
@@ -143,7 +121,7 @@ Public endpoints:
 
 ## Relationship To DAO Hub
 
-This repository is the first local staging target in the approved Wave 3 layer around DAO Hub.
+This repository is part of the Wave 3 layer around DAO Hub.
 
 Public narrative:
 

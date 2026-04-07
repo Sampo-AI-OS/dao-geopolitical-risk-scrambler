@@ -1,10 +1,8 @@
 # Public Edition Scope
 
-This folder contains the curated public-edition version of the Geopolitical Risk AI Scrambler node that sits around DAO Hub inside the Sampo AI OS ecosystem.
+This folder contains the public-edition version of the Geopolitical Risk AI Scrambler node that sits around DAO Hub inside the Sampo AI OS ecosystem.
 
 This node is published separately because it provides the geopolitical and supply-chain intelligence layer behind DAO Hub's market, map, and route-risk surfaces: active event tracking, country risk scoring, route disruption visibility, and hypothetical impact simulation.
-
-The original blueprint for this node described a broader product direction than the private source snapshot now preserves. The public edition should therefore be understood as a focused backend slice of that larger concept, not as a claim that every originally envisioned subsystem is present in this repository.
 
 ## Included
 
@@ -15,17 +13,16 @@ This public edition intentionally includes:
 - Docker runtime files and local development setup
 - a lightweight automated test suite for the public API surface
 - documentation that explains the node's role relative to DAO Hub
-- explicit framing that distinguishes the current public backend slice from the broader original blueprint
 
 ## Intentionally Excluded
 
 This repository does not include:
 
-- the broken `core/security.py` fragment from the original private snapshot
-- unfinished blueprint-level features that are not coherently implemented in the surviving private source
+- private internal implementation layers not required for portfolio evaluation
+- live external ingestion infrastructure and feed connectors
 - wider private orchestration or unpublished ecosystem internals
 - raw planning, sales, or strategy material
-- any private monitoring or ingestion layers unnecessary for evaluating the public risk-intelligence surface
+- non-public monitoring or ingestion layers unnecessary for evaluating the public risk-intelligence surface
 
 ## Narrative Role
 
